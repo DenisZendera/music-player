@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link
+      rel="icon"
+      href="resources/favicon.ico"
+      type="image/x-icon"
+      sizes="96x96"
+    />
+
+    <title>Music Player | devChallenges.io</title>
+
+    <!--You are welcome to delete these styles or modify them in your own stylesheet -->
+    <style>
+      :root{
+        --player-bg: #212936;
+        --button-cl: #C93B76;
+        --bg-fnt-cl: #E5E7EB;
+        --sm-fnt-cl: #4D5562;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        color: var(--bg-fnt-cl);
+        font-family: inter, sans-sariff;
+      }
+
+      body {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: url(resources/gradient-bg.jpg);
+        background-size: cover;
+        background-repeat: no-repeat;
+      }
+
+      main{
+        display: flex;
+        flex-direction: column;
+        row-gap: 0.8rem;
+        background-color: var(--player-bg);
+        border-radius: 15px;
+        height: 450px;
+        width: 320px;
+        padding: 15px;
+        transition: all ease-in-out 0.15s;
+      }
+
+      main:hover{
+        box-shadow: 2px 4px 25px 2px rgba(0,0,0,0.3);
+      }
+
+      .thumbnail{
+        height: 65%;
+        width: 100%;
+        object-fit: cover;
+        overflow: hidden;
+        border-radius: 10px;
+      }
+
+      .music-details{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        row-gap: 10px;
+      }
+
+      #music-title{
+        font-size: 16px;
+      }
+
+      #music-artist,#current-time,
+      #end-time{
+        font-size: 12px;
+        color: var(--sm-fnt-cl);
+      }
+
+      .music-bar{
+        display: flex;
+        flex-direction: column;
+      }
+
+      .duration{
+        display: flex;
+        justify-content: space-between;
+      }
+
+
+      #progress-bar{
+        position: relative;
+        width: 100%;
+        height: 4.5px;
+        border-radius: 15px;
+        background-color: var(--bg-fnt-cl);
+        margin-bottom: 15px;
+        transition: all ease 0.15s;
+      }
+
+      #progress-bar::before {
+        content: "";
+        position: absolute;
+        width: var(--progress-width, 0%); 
+        height: 4.5px;
+        border-radius: 15px;
+        background: linear-gradient(to right, var(--button-cl), hotpink);
+      }
+
+      .controls{
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .controls img{
+        cursor: pointer;
+        transition: all ease-in-out 0.15s;
+      }
+
+      .controls img:hover{
+        scale: 1.13;
+      }
+
+      .controls img:active{
+        scale: 1;
+      }
+
+      #play{
+        background-color: var(--button-cl);
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+      }
+
+      .author-info {
+        font-size: 14px;
+        text-align: center;
+        margin-top: 16px;
+        color: var(--sm-fnt-cl);
+      }
+
+      .author-info a {
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 
+
+  Lost in the City Lights
+  
+  Cosmo Sheldrake
+
+  Forest Lullaby
+  
+  Lesfm
+  -->
+    <main>
+      <div class="thumbnail">
+        <img id="thumb" alt="thumbnail" src="resources/cover-1.jpg">
+      </div>
+      <div class="music-details">
+        <p id="music-title">fksdk</p>
+        <p id="music-artist">dlds</p>
+      </div>
+
+      <div class="music-bar">
+        <span class="duration">
+          <p id="current-time">00:00</p>
+          <p id="end-time">00:00</p>
+        </span>
+        <span id="progress-bar"></span>
+      </div>
+      <div class="controls">
+        <img id="back" alt="back control" src="resources/Stop_and_play_fill-1.svg">
+        <img id="play" alt="play control" src="resources/Play_fill.svg"> 
+        <img id="forward" alt="forward control" src="resources/Stop_and_play_fill_reverse.svg"> 
+      </div>
+    </main>
+
+
+    <div class="author-info">
+      Coded by <a href="#">Denis</a> | Challenge by
+      <a href="https://www.devchallenges.io?ref=challenge" target="_blank"
+        >devChallenges.io</a
+      >.
+    </div> 
+
+    <script> 
+      const library = [
+        {
+          title: "Lost in the City Lights",
+          artist: "Cosmo Sheldrake",
+          file: "resources/lost-in-city-lights-145038.mp3",
+          cover: "resources/cover-1.jpg"
+        },
+        {
+          title: "Forest Lullaby",
+          artist: "Lesfm",
+          file: "resources/forest-lullaby-110624.mp3",
+          cover: "resources/cover-2.jpg" 
+        }
+      ];
+
+     
+      let currentTrackIndex = 0;
+      let isPlaying = false;
+
+
+      const audioEl = new Audio();
+
+      // 4. DOM Elements
+      const playBtn = document.getElementById('play');
+      const backBtn = document.getElementById('back');
+      const forwardBtn = document.getElementById('forward');
+      
+      const titleEl = document.getElementById('music-title');
+      const artistEl = document.getElementById('music-artist');
+      const thumbEl = document.getElementById('thumb');
+      
+      const currentTimeEl = document.getElementById('current-time');
+      const endTimeEl = document.getElementById('end-time');
+      const progressBar = document.getElementById('progress-bar');
+
+
+      function loadTrack(index) {
+        const track = library[index];
+        audioEl.src = track.file;
+        titleEl.textContent = track.title;
+        artistEl.textContent = track.artist;
+        thumbEl.src = track.cover;
+        
+        // Reset progress bar UI instantly on load
+        progressBar.style.setProperty('--progress-width', '0%');
+      }
+
+      // Toggle Play/Pause state
+      function togglePlay() {
+        if (isPlaying) {
+          audioEl.pause();
+          playBtn.src = "resources/Play_fill.svg"; // Switch icon back to play
+        } else {
+          audioEl.play();
+          playBtn.src = "resources/Play_fill.svg"; // Make sure you have a pause icon, or change styling
+        }
+        isPlaying = !isPlaying;
+      }
+
+      // Next Track
+      function nextTrack() {
+        currentTrackIndex = (currentTrackIndex + 1) < library.length ? currentTrackIndex + 1 : 0;
+        loadTrack(currentTrackIndex);
+        if (isPlaying) audioEl.play();
+      }
+
+      // Previous Track
+      function prevTrack() {
+        currentTrackIndex = (currentTrackIndex - 1) >= 0 ? currentTrackIndex - 1 : library.length - 1;
+        loadTrack(currentTrackIndex);
+        if (isPlaying) audioEl.play();
+      }
+
+      // Format seconds into MM:SS
+      function formatTime(secs) {
+        if (isNaN(secs)) return "00:00";
+        const minutes = Math.floor(secs / 60);
+        const seconds = Math.floor(secs % 60);
+        return `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+      }
+
+      // 6. Event Listeners
+      
+      playBtn.addEventListener('click', togglePlay);
+      forwardBtn.addEventListener('click', nextTrack);
+      backBtn.addEventListener('click', prevTrack);
+
+      audioEl.addEventListener('loadedmetadata', () => {
+        endTimeEl.textContent = formatTime(audioEl.duration);
+      });
+
+      audioEl.addEventListener('timeupdate', () => {
+        currentTimeEl.textContent = formatTime(audioEl.currentTime);
+        
+        const progressPercent = (audioEl.currentTime / audioEl.duration) * 100;
+        
+        progressBar.style.setProperty('--progress-width', `${progressPercent}%`);
+      });
+
+
+      audioEl.addEventListener('ended', nextTrack);
+
+
+      loadTrack(currentTrackIndex);
+    </script>
+  </body>
+</html>
